@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - MOVIO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="payment-page">
+    <div class="payment-container">
+        <h1 class="title">Choose Your Payment Method</h1>
+
+        <div class="payment-options">
+            <button class="pay-btn" data-method="Bank Transfer">🏦 Bank Transfer</button>
+            <button class="pay-btn" data-method="UPI">💳 UPI</button>
+            <button class="pay-btn" data-method="Google Pay">🟢 Google Pay</button>
+            <button class="pay-btn" data-method="PhonePe">🔵 PhonePe</button>
+            <button class="pay-btn" data-method="Paytm">💠 Paytm</button>
+            <button class="pay-btn" data-method="Fampay">🟡 Fampay</button>
+        </div>
+
+        <div id="paymentForm" class="hidden">
+            <h2 id="selectedMethod"></h2>
+            <input type="text" placeholder="Enter Payment Details" required>
+            <button id="confirmPayment" class="confirm-btn">Pay Now</button>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loadingScreen" class="hidden">
+            <div class="spinner"></div>
+            <p>Processing Payment...</p>
+        </div>
+
+        <!-- Thank You Card -->
+        <div id="thankYouCard" class="hidden">
+            <h2>🎉 Thank You!</h2>
+            <p>Your payment was successful.<br>Enjoy your movie 🍿🎬</p>
+            <button onclick="window.location.href='index.html'" class="confirm-btn">Go Home</button>
+        </div>
+    </div>
+
+    <script>
+        const buttons = document.querySelectorAll('.pay-btn');
+        const paymentForm = document.getElementById('paymentForm');
+        const selectedMethod = document.getElementById('selectedMethod');
+        const confirmPayment = document.getElementById('confirmPayment');
+        const thankYouCard = document.getElementById('thankYouCard');
+        const loadingScreen = document.getElementById('loadingScreen');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedMethod.textContent = `Pay via ${btn.dataset.method}`;
+                paymentForm.classList.remove('hidden');
+                thankYouCard.classList.add('hidden');
+                loadingScreen.classList.add('hidden');
+            });
+        });
+
+        confirmPayment.addEventListener('click', () => {
+            paymentForm.classList.add('hidden');
+            loadingScreen.classList.remove('hidden');
+
+            setTimeout(() => {
+                loadingScreen.classList.add('hidden');
+                thankYouCard.classList.remove('hidden');
+            }, 2000); // 2 seconds delay
+        });
+    </script>
+</body>
+
+</html>

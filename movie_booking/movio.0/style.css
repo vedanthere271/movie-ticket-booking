@@ -1,0 +1,696 @@
+body {
+    background-color: #0a0f1a;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+
+/* ===== Header ===== */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: linear-gradient(90deg, #111, #222);
+}
+
+header h2 {
+    margin: 0;
+}
+
+
+/* ===== Login Button Animation ===== */
+
+button.login-btn {
+    padding: 10px 20px;
+    border: none;
+    background: linear-gradient(45deg, #ff6600, #ff3300);
+    color: white;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+button.login-btn:hover {
+    background: linear-gradient(45deg, #ff3300, #cc0000);
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 102, 0, 0.6);
+}
+
+
+/* ===== Logout Button ===== */
+
+button.logout-btn {
+    padding: 10px 20px;
+    border: none;
+    background: #444;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button.logout-btn:hover {
+    background: #666;
+}
+
+
+/* ===== Movie Grid Layout ===== */
+
+.movie-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* 2 columns */
+    gap: 20px;
+    padding: 20px;
+}
+
+.movie-card {
+    background-color: #111;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+/* Movie poster hover animation */
+
+.movie-card img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.4s ease;
+}
+
+.movie-card:hover img {
+    transform: scale(1.05);
+    /* Zoom effect */
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+
+/* Movie title */
+
+.movie-card h3 {
+    padding: 10px;
+    font-size: 18px;
+    color: #fff;
+}
+
+
+/* ===== Keyframe Animation for Title ===== */
+
+@keyframes fadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ===== Movie title ===== */
+
+.movie-card h3 {
+    padding: 15px;
+    font-size: 22px;
+    /* Bigger size */
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    letter-spacing: 1px;
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+    /* Start invisible */
+}
+
+
+/* Add animation delay for each card to appear one after another */
+
+.movie-card:nth-child(1) h3 {
+    animation-delay: 0.2s;
+}
+
+.movie-card:nth-child(2) h3 {
+    animation-delay: 0.4s;
+}
+
+.movie-card:nth-child(3) h3 {
+    animation-delay: 0.6s;
+}
+
+.movie-card:nth-child(4) h3 {
+    animation-delay: 0.8s;
+}
+
+
+/* Hover animation for movie title */
+
+.movie-card:hover h3 {
+    color: #ff6600;
+    /* Highlight color */
+    transform: translateY(-5px);
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+
+/* ===== Sign Up Button Styling ===== */
+
+.btn {
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    background: linear-gradient(45deg, #ff6600, #ff3300);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 102, 0, 0.4);
+    letter-spacing: 1px;
+}
+
+
+/* Hover Animation */
+
+.btn:hover {
+    background: linear-gradient(45deg, #ff3300, #cc0000);
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(255, 51, 0, 0.6);
+}
+
+
+/* Click Effect */
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+
+/* Add subtle glowing animation */
+
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 5px #ff6600, 0 0 10px #ff6600;
+    }
+    50% {
+        box-shadow: 0 0 15px #ff3300, 0 0 30px #ff3300;
+    }
+    100% {
+        box-shadow: 0 0 5px #ff6600, 0 0 10px #ff6600;
+    }
+}
+
+.btn {
+    animation: glow 2s infinite alternate;
+}
+
+
+/* ===== Cinematic Button Style for All MOVIO Buttons ===== */
+
+.btn,
+.login-btn,
+.logout-btn {
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    background: linear-gradient(45deg, #ff6600, #ff3300);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 102, 0, 0.4);
+    letter-spacing: 1px;
+}
+
+
+/* Hover Animation */
+
+.btn:hover,
+.login-btn:hover,
+.logout-btn:hover {
+    background: linear-gradient(45deg, #ff3300, #cc0000);
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(255, 51, 0, 0.6);
+}
+
+
+/* Click Effect */
+
+.btn:active,
+.login-btn:active,
+.logout-btn:active {
+    transform: scale(0.96);
+}
+
+
+/* Glowing Pulse Animation */
+
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 5px #ff6600, 0 0 10px #ff6600;
+    }
+    50% {
+        box-shadow: 0 0 15px #ff3300, 0 0 30px #ff3300;
+    }
+    100% {
+        box-shadow: 0 0 5px #ff6600, 0 0 10px #ff6600;
+    }
+}
+
+.btn,
+.login-btn,
+.logout-btn {
+    animation: glow 2s infinite alternate;
+}
+
+
+/* Booking Page Styling */
+
+body.booking-page {
+    background: #0d0d0d;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    text-align: center;
+    max-width: 900px;
+    padding: 20px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.page-title {
+    font-size: 2rem;
+    color: #ffcc00;
+    margin-bottom: 20px;
+}
+
+
+/* Cinema Screen */
+
+.screen {
+    background: linear-gradient(to bottom, #ccc, #999);
+    height: 40px;
+    width: 80%;
+    margin: 20px auto;
+    border-radius: 50%/100% 100% 0 0;
+    text-align: center;
+    color: black;
+    font-weight: bold;
+    line-height: 40px;
+    box-shadow: 0px -5px 20px rgba(255, 255, 255, 0.5);
+}
+
+
+/* Seat Grid */
+
+.seat-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 10px;
+    justify-content: center;
+    padding: 20px;
+}
+
+.seat {
+    background: #333;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+}
+
+.seat:hover {
+    background: #ffcc00;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #ffcc00;
+}
+
+.seat.selected {
+    background: #00ff7f;
+    box-shadow: 0 0 20px #00ff7f;
+    transform: scale(1.15);
+}
+
+
+/* Info section */
+
+.info {
+    margin-top: 20px;
+    font-size: 1.2rem;
+}
+
+.btn {
+    background: linear-gradient(90deg, #ffcc00, #ff9900);
+    border: none;
+    color: black;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: transform 0.2s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ffcc00;
+}
+
+
+/* Fade in animation */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Seat colors */
+
+.seat.available {
+    background: #2ecc71;
+    /* green */
+}
+
+.seat.booked {
+    background: #e74c3c;
+    /* red */
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.seat.selected {
+    background: #f1c40f;
+    /* yellow */
+    box-shadow: 0 0 20px #f1c40f;
+}
+
+
+/* Hover only for available seats */
+
+.seat.available:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #2ecc71;
+}
+
+.payment-page {
+    background: linear-gradient(135deg, #1f1c2c, #928DAB);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.payment-container {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.title {
+    margin-bottom: 20px;
+}
+
+.payment-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.pay-btn {
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.pay-btn:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.confirm-btn {
+    background: #00ff88;
+    color: black;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    margin-top: 15px;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.confirm-btn:hover {
+    transform: scale(1.05);
+    background: #00cc66;
+}
+
+.hidden {
+    display: none;
+}
+
+#thankYouCard {
+    animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* Spinner Loader */
+
+.spinner {
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    border-top: 4px solid #00ff88;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+#loadingScreen {
+    text-align: center;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* Background */
+
+.auth-page {
+    background: linear-gradient(135deg, #1e1e2f, #3c3c5c);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+}
+
+
+/* Glassmorphism Card */
+
+.auth-container {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    width: 320px;
+    text-align: center;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.auth-title {
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+
+/* Input Group */
+
+.input-group {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.input-group span {
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+.input-group input {
+    border: none;
+    background: transparent;
+    outline: none;
+    color: white;
+    flex: 1;
+}
+
+.input-group:focus-within {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.05);
+}
+
+
+/* Button */
+
+.auth-btn {
+    background: linear-gradient(90deg, #00ff88, #00ccff);
+    border: none;
+    padding: 12px;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.auth-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+}
+
+
+/* Link */
+
+.switch-link {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #ddd;
+}
+
+.switch-link a {
+    color: #00ff88;
+    text-decoration: none;
+}
+
+
+/* Animation */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Home page layout */
+
+.home-page {
+    background: linear-gradient(135deg, #1e1e2f, #3c3c5c);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    text-align: center;
+}
+
+.home-title {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.home-content {
+    max-width: 400px;
+}
+
+.auth-buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.auth-buttons .auth-btn {
+    background: linear-gradient(90deg, #00ff88, #00ccff);
+    border: none;
+    padding: 12px 20px;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.auth-buttons .auth-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+}

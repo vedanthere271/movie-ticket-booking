@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies - MOVIO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h2>Welcome, vedant patil</h2>
+        <button class="login-btn" onclick="location.href='login.html'">Login</button>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </header>
+
+    <section>
+        <h3>Now Showing</h3>
+        <div class="movie-list">
+            <a href="booking.html?movie=Avatar%202" class="movie-card">
+                <img src="images/avatar.jpg" alt="Avatar 2">
+                <h3>Avatar 2</h3>
+            </a>
+            <a href="booking.html?movie=Inception" class="movie-card">
+                <img src="images/inception.jpg" alt="Inception">
+                <h3>Inception</h3>
+            </a>
+            <a href="booking.html?movie=interstellar" class="movie-card">
+                <img src="images/interstellar.jpg" alt="interstellar">
+                <h3>interstellar</h3>
+            </a>
+            <a href="booking.html?movie=joker" class="movie-card">
+                <img src="images/joker.jpg" alt="joker">
+                <h3>joker</h3>
+            </a>
+        </div>
+
+        </div>
+    </section>
+
+    <script>
+        function logout() {
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+
+</html>
