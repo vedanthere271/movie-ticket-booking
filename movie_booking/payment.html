@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - MOVIO</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body.payment-page {
+            background: linear-gradient(135deg, #1e1e2f, #3c3c5c);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        
+        .payment-container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 102, 0, 0.5);
+            width: 350px;
+        }
+        
+        .payment-container h1 {
+            color: #ffcc00;
+            margin-bottom: 20px;
+        }
+        
+        .payment-option {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        
+        .payment-option:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .payment-option input {
+            margin-right: 10px;
+        }
+        
+        .payment-fields {
+            display: none;
+            margin-top: 10px;
+            text-align: left;
+        }
+        
+        .payment-fields input,
+        .payment-fields select {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+            border-radius: 5px;
+            border: none;
+        }
+        
+        .btn-pay {
+            background: linear-gradient(90deg, #ffcc00, #ff9900);
+            border: none;
+            color: black;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+        
+        .btn-pay:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #ffcc00;
+        }
+    </style>
+</head>
+
+<body class="payment-page">
+
+    <div class="payment-container">
+        <h1>Complete Your Payment</h1>
+
+        <!-- Card Payment -->
+        <div class="payment-option">
+            <input type="radio" name="payment" value="card" checked onclick="showFields('card')"> Credit/Debit Card
+            <div class="payment-fields" id="card-fields">
+                <input type="text" placeholder="Card Number" maxlength="16">
+                <input type="text" placeholder="MM/YY" maxlength="5">
+                <input type="text" placeholder="CVV" maxlength="3">
+                <input type="text" placeholder="Cardholder Name">
+            </div>
+        </div>
+
+        <!-- UPI Payment -->
+        <div class="payment-option">
+            <input type="radio" name="payment" value="upi" onclick="showFields('upi')"> UPI (Google Pay, PhonePe, Paytm)
+            <div class="payment-fields" id="upi-fields">
+                <input type="text" placeholder="Enter your UPI ID (example@upi)">
+            </div>
+        </div>
+
+        <!-- Net Banking -->
+        <div class="payment-option">
+            <input type="radio" name="payment" value="netbanking" onclick="showFields('netbanking')"> Net Banking
+            <div class="payment-fields" id="netbanking-fields">
+                <select>
+                    <option>Select Bank</option>
+                    <option>SBI</option>
+                    <option>HDFC</option>
+                    <option>ICICI</option>
+                    <option>Axis Bank</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Wallet -->
+        <div class="payment-option">
+            <input type="radio" name="payment" value="wallet" onclick="showFields('wallet')"> Wallet (Amazon Pay, PayPal)
+            <div class="payment-fields" id="wallet-fields">
+                <input type="text" placeholder="Wallet Email or Phone Number">
+            </div>
+        </div>
+
+        <button class="btn-pay" onclick="completePayment()">Pay & Confirm</button>
+    </div>
+
+    <script>
+        function showFields(method) {
+            document.querySelectorAll('.payment-fields').forEach(div => div.style.display = 'none');
+            document.getElementById(method + '-fields').style.display = 'block';
+        }
+
+        // Show card fields by default
+        showFields('card');
+
+        function completePayment() {
+            const selectedMethod = document.querySelector('input[name="payment"]:checked');
+            if (!selectedMethod) {
+                alert("Please select a payment method.");
+                return;
+            }
+
+            // Generate random ticket number
+            const ticketNumber = Math.floor(Math.random() * 90000) + 10000;
+            const movieName = "Avatar 2";
+            const seat = "C12";
+            const date = "15 Aug 2025";
+
+            window.location.href = `thankyou.html?ticket=${ticketNumber}&movie=${encodeURIComponent(movieName)}&seat=${encodeURIComponent(seat)}&date=${encodeURIComponent(date)}&method=${encodeURIComponent(selectedMethod.value)}`;
+        }
+    </script>
+
+</body>
+
+</html>

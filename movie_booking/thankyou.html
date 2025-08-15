@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You - MOVIO</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body.thankyou-page {
+            background: linear-gradient(135deg, #1e1e2f, #3c3c5c);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            text-align: center;
+        }
+        
+        .thankyou-container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(255, 102, 0, 0.5);
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        .thankyou-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ffcc00;
+        }
+        
+        .ticket-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00ff88;
+            margin-bottom: 15px;
+        }
+        
+        .thankyou-msg {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+        
+        .details {
+            text-align: left;
+            margin-top: 15px;
+            color: #fff;
+            font-size: 1.1rem;
+        }
+        
+        .btn-home {
+            background: linear-gradient(90deg, #ffcc00, #ff9900);
+            border: none;
+            color: black;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+        
+        .btn-home:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #ffcc00;
+        }
+    </style>
+</head>
+
+<body class="thankyou-page">
+
+    <div class="thankyou-container">
+        <h1 class="thankyou-title">Thank You for Booking!</h1>
+        <p class="thankyou-msg">Your ticket number is:</p>
+        <div class="ticket-number" id="ticketNumber">#00000</div>
+
+        <div class="details">
+            <p><strong>Movie:</strong> <span id="movieName"></span></p>
+            <p><strong>Seat:</strong> <span id="seatNumber"></span></p>
+            <p><strong>Date:</strong> <span id="showDate"></span></p>
+        </div>
+
+        <p class="thankyou-msg">We’re always here for you. Enjoy the movie! 🍿</p>
+        <button class="btn-home" onclick="goHome()">Back to Home</button>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        document.getElementById('ticketNumber').textContent = '#' + (params.get("ticket") || "00000");
+        document.getElementById('movieName').textContent = params.get("movie") || "N/A";
+        document.getElementById('seatNumber').textContent = params.get("seat") || "N/A";
+        document.getElementById('showDate').textContent = params.get("date") || "N/A";
+
+        function goHome() {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+
+</html>
